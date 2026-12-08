@@ -1,3 +1,5 @@
+import 'dart:ui' show lerpDouble;
+
 import 'package:material_ui/material_ui.dart';
 import 'package:sbb_design_system_mobile/sbb_design_system_mobile.dart';
 
@@ -146,6 +148,8 @@ class SBBBottomSheetStyle {
       clipBehavior: t < 0.5 ? a?.clipBehavior : b?.clipBehavior,
       constraints: BoxConstraints.lerp(a?.constraints, b?.constraints, t),
       barrierColor: Color.lerp(a?.barrierColor, b?.barrierColor, t),
+      titleBodyGap: lerpDouble(a?.titleBodyGap, b?.titleBodyGap, t),
+      titleMinHeight: lerpDouble(a?.titleMinHeight, b?.titleMinHeight, t),
       padding: EdgeInsets.lerp(a?.padding, b?.padding, t),
     );
   }
