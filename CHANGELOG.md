@@ -11,6 +11,7 @@ It is expected that you keep this format strictly, since we depend on it in our 
 
 ### Fixed
 
+- `SBBChip`, `SBBListItem`, `SBBDecorated` and `SBBDecoratedText` rebuild when their `WidgetState`s change (e.g. hover, pressed), so state dependent colors are applied
 - `SBBToast` respects `timeDilation` for its display and fade timing, so slowed-down animations are no longer cut off
 - `SBBBottomSheetStyle.lerp` interpolates `titleMinHeight` and `titleBodyGap`, so the bottom sheet title row no longer collapses briefly during theme transitions
 

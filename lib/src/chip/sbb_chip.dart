@@ -118,6 +118,7 @@ class _SBBChipState extends State<SBBChip> {
     super.initState();
     _statesController = WidgetStatesController();
     _updateStatesController();
+    _statesController.addListener(_handleStatesChanged);
   }
 
   @override
@@ -133,8 +134,13 @@ class _SBBChipState extends State<SBBChip> {
     _statesController.update(WidgetState.selected, widget.selected);
   }
 
+  void _handleStatesChanged() {
+    setState(() {});
+  }
+
   @override
   void dispose() {
+    _statesController.removeListener(_handleStatesChanged);
     _statesController.dispose();
     super.dispose();
   }
