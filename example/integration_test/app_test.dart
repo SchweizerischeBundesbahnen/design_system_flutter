@@ -1,3 +1,4 @@
+import 'package:flutter/scheduler.dart';
 import 'package:flutter_design_system_mobile_example/native_app.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
@@ -20,6 +21,25 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Design System Mobile'), findsOneWidget);
+  });
+
+  testWidgets('exampleApp_whenAnimationSpeedSelected_thenSetsTimeDilation', (tester) async {
+    await tester.pumpWidget(const MyApp());
+    await tester.pumpAndSettle();
+    expect(timeDilation, 1.0);
+
+    try {
+      await tester.tap(find.text('Advanced Settings'));
+      await tester.pumpAndSettle();
+      // Labels show the playback rate: 0.2× corresponds to a time dilation of 5.
+      await tester.tap(find.text('0.2×'));
+      await tester.pumpAndSettle();
+
+      expect(timeDilation, 5.0);
+    } finally {
+      // timeDilation is global and the test binding asserts it is reset before tearDown runs.
+      timeDilation = 1.0;
+    }
   });
 
   bottom_sheet_test.main();

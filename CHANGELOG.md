@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 It is expected that you keep this format strictly, since we depend on it in our release workflow.
 
+## [Unreleased]
+
+### Fixed
+
+- `SBBToast` respects `timeDilation` for its display and fade timing, so slowed-down animations are no longer cut off
+- `SBBBottomSheetStyle.lerp` interpolates `titleMinHeight` and `titleBodyGap`, so the bottom sheet title row no longer collapses briefly during theme transitions
+
 ## [6.0.0] - 2026-11-23
 
 > **⚠ Breaking Change**

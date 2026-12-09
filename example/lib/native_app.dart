@@ -36,6 +36,7 @@ import 'package:flutter_design_system_mobile_example/pages/text_area_page.dart';
 import 'package:flutter_design_system_mobile_example/pages/text_input_page.dart';
 import 'package:flutter_design_system_mobile_example/pages/toast_page.dart';
 import 'package:flutter_design_system_mobile_example/pages/typography_page.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:sbb_design_system_mobile/sbb_design_system_mobile.dart';
@@ -44,6 +45,8 @@ class AppState extends ChangeNotifier {
   bool isDarkModeOn = false;
   SBBThemeContext themeContext = .sbb;
 
+  double timeDilationFactor = 1.0;
+
   void updateTheme(bool isDarkModeOn) {
     this.isDarkModeOn = isDarkModeOn;
     notifyListeners();
@@ -51,6 +54,12 @@ class AppState extends ChangeNotifier {
 
   void updateThemeContext(SBBThemeContext themeContext) {
     this.themeContext = themeContext;
+    notifyListeners();
+  }
+
+  void updateTimeDilationFactor(double timeDilationFactor) {
+    this.timeDilationFactor = timeDilationFactor;
+    timeDilation = timeDilationFactor;
     notifyListeners();
   }
 }

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/scheduler.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sbb_design_system_mobile/sbb_design_system_mobile.dart';
 import 'package:sbb_design_system_mobile/src/shared/debug.dart';
@@ -158,9 +159,9 @@ class SBBToast._(final OverlayState _overlayState) {
       _streamController!.add(true);
       _overlayEntry = _buildToastOverlayEntry(bottom, builder, _streamController!.stream, widgetStyle);
       _overlayState.insert(_overlayEntry!);
-      _fadeOutTimer = Timer(duration + kThemeAnimationDuration * 2, () {
+      _fadeOutTimer = Timer(_dilated(duration + kThemeAnimationDuration * 2), () {
         _streamController?.add(false);
-        _removeTimer = Timer(kThemeAnimationDuration, () => remove());
+        _removeTimer = Timer(_dilated(kThemeAnimationDuration), () => remove());
       });
     }
 
@@ -168,7 +169,7 @@ class SBBToast._(final OverlayState _overlayState) {
       _removeTimer?.cancel();
       _removeTimer = null;
       _streamController?.add(false);
-      _removeTimer = Timer(kThemeAnimationDuration, () => showToastMessage());
+      _removeTimer = Timer(_dilated(kThemeAnimationDuration), () => showToastMessage());
     } else {
       showToastMessage();
     }
@@ -181,8 +182,12 @@ class SBBToast._(final OverlayState _overlayState) {
   /// See [remove] for immediate dismissal.
   void hide() {
     _streamController?.add(false);
-    _removeTimer = Timer(kThemeAnimationDuration, () => remove());
+    _removeTimer = Timer(_dilated(kThemeAnimationDuration), () => remove());
   }
+
+  /// Scales a wall-clock [duration] by [timeDilation], so that the toast's timers stay in sync with its
+  /// ticker-driven fade animations when animations are slowed down.
+  static Duration _dilated(Duration duration) => duration * timeDilation;
 
   /// Immediately removes this toast from the screen.
   ///
