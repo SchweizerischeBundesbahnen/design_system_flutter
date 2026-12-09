@@ -30,5 +30,6 @@ class TimeDilationSegmentedButton extends StatelessWidget {
     );
   }
 
-  static String _formatRateWithoutTrailingZeros(double rate) => rate == rate.roundToDouble() ? rate.toInt().toString() : rate.toString();
+  static String _formatRateWithoutTrailingZeros(double rate) =>
+      rate == rate.roundToDouble() ? rate.toInt().toString() : rate.toString();
 }
