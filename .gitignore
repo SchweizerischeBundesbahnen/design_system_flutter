@@ -39,3 +39,6 @@ build/
 
 # failed golden tests
 test/failures
+
+# Widget Preview related
+.widget_preview/
