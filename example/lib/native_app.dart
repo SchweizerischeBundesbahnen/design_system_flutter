@@ -45,7 +45,6 @@ class AppState extends ChangeNotifier {
   bool isDarkModeOn = false;
   SBBThemeContext themeContext = .sbb;
 
-  /// The factor by which all animations are slowed down (1.0 is normal speed).
   double timeDilationFactor = 1.0;
 
   void updateTheme(bool isDarkModeOn) {

@@ -8,16 +8,16 @@ import 'package:sbb_design_system_mobile/sbb_design_system_mobile.dart';
 class TimeDilationSegmentedButton extends StatelessWidget {
   const TimeDilationSegmentedButton({super.key});
 
-  static const dilationFactor = [1.0, 2.0, 5.0, 10.0];
+  static const _possibleDilationFactorValues = [1.0, 2.0, 5.0, 10.0];
 
   @override
   Widget build(BuildContext context) {
     return SBBSegmentedButton<double>(
       segments: [
-        for (final factor in dilationFactor)
+        for (final factor in _possibleDilationFactorValues)
           SBBButtonSegment(
             value: factor,
-            labelText: '${_formatRate(1.0 / factor)}×',
+            labelText: '${_formatRateWithoutTrailingZeros(1.0 / factor)}×',
             semanticLabel: AttributedString(
               factor == 1.0 ? 'Animation speed normal' : 'Animation speed ${factor.toInt()} times slower',
             ),
@@ -30,6 +30,5 @@ class TimeDilationSegmentedButton extends StatelessWidget {
     );
   }
 
-  /// Formats the rate without trailing zeros, e.g. 1.0 → "1", 0.5 → "0.5".
-  static String _formatRate(double rate) => rate == rate.roundToDouble() ? rate.toInt().toString() : rate.toString();
+  static String _formatRateWithoutTrailingZeros(double rate) => rate == rate.roundToDouble() ? rate.toInt().toString() : rate.toString();
 }
