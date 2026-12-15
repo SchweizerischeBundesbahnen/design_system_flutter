@@ -335,6 +335,7 @@ class _SBBListItemState extends State<SBBListItem> {
     super.initState();
     _statesController = WidgetStatesController();
     _updateStatesController();
+    _statesController.addListener(_handleStatesChanged);
   }
 
   @override
@@ -349,8 +350,13 @@ class _SBBListItemState extends State<SBBListItem> {
     _statesController.update(WidgetState.disabled, !_isInteractive);
   }
 
+  void _handleStatesChanged() {
+    setState(() {});
+  }
+
   @override
   void dispose() {
+    _statesController.removeListener(_handleStatesChanged);
     _statesController.dispose();
     super.dispose();
   }

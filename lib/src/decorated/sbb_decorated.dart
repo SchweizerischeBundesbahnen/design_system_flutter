@@ -148,6 +148,7 @@ class _SBBDecoratedState extends State<SBBDecorated> {
 
     _statesController = WidgetStatesController();
     _updateStates();
+    _statesController.addListener(_handleStatesChanged);
   }
 
   @override
@@ -167,6 +168,7 @@ class _SBBDecoratedState extends State<SBBDecorated> {
   void dispose() {
     _effectiveFocusNode.removeListener(_handleFocusChanged);
     _focusNode?.dispose();
+    _statesController.removeListener(_handleStatesChanged);
     _statesController.dispose();
     super.dispose();
   }
@@ -177,6 +179,10 @@ class _SBBDecoratedState extends State<SBBDecorated> {
     _statesController.update(WidgetState.disabled, !_enabled);
     _statesController.update(WidgetState.focused, _effectiveFocusNode.hasFocus);
     _statesController.update(WidgetState.error, _hasError);
+  }
+
+  void _handleStatesChanged() {
+    setState(() {});
   }
 
   @override
