@@ -246,4 +246,27 @@ class LargeHeaderBoxContent extends StatelessWidget {
 
     return subtitle;
   }
+
+  static double calculateHeight({
+    required SBBHeaderBoxStyle style,
+    PreferredSizeWidget? title,
+    String? titleText,
+    PreferredSizeWidget? subtitle,
+    String? subtitleText,
+    PreferredSizeWidget? leading,
+    IconData? leadingIconData,
+    TextScaler textScaler = TextScaler.noScaling,
+  }) {
+    if (title == null && titleText == null) {
+      return 0.0;
+    }
+
+    final titleHeight = calculateHeightWithTextFallback(title, titleText, style.titleTextStyle, textScaler);
+    final subtitleHeight = calculateHeightWithTextFallback(subtitle, subtitleText, style.subtitleTextStyle, textScaler);
+    final leadingHeight = leading?.preferredSize.height ?? (leadingIconData != null ? sbbIconSizeMedium : 0.0);
+
+    final textHeight = subtitleHeight > 0 ? titleHeight + style.titleSubtitleGap! + subtitleHeight : titleHeight;
+
+    return math.max(textHeight, leadingHeight);
+  }
 }
