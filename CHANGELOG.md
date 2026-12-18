@@ -9,6 +9,10 @@ It is expected that you keep this format strictly, since we depend on it in our 
 
 ## [Unreleased]
 
+### Added
+
+- added `SBBHeaderBoxLargePreferredSize` for use in `SBBHeaderSmall`
+
 ### Fixed
 
 - `SBBChip`, `SBBListItem`, `SBBDecorated` and `SBBDecoratedText` rebuild when their `WidgetState`s change (e.g. hover, pressed), so state dependent colors are applied

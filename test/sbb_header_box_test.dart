@@ -73,7 +73,53 @@ class HeaderBoxTest extends StatelessWidget {
             ],
           ),
         ),
+        const SBBListHeader('Default (PreferredSize)'),
+        _preferred(
+          SBBHeaderBoxPreferredSize(
+            textScaler: TextScaler.noScaling,
+            title: _box(50, Colors.red),
+            subtitle: _box(20, Colors.green),
+            leading: _box(60, Colors.blue),
+            body: _box(30, Colors.yellow),
+            flap: SBBHeaderBoxFlapPreferredSize(
+              leading: _box(30, Colors.green),
+              label: _box(20, Colors.yellow),
+              trailing: _box(10, Colors.red),
+              textScaler: TextScaler.noScaling,
+            ),
+          ),
+        ),
+        const SBBListHeader('Large (PreferredSize)'),
+        _preferred(
+          SBBHeaderBoxLargePreferredSize(
+            textScaler: TextScaler.noScaling,
+            title: _box(50, Colors.red),
+            subtitle: _box(20, Colors.green),
+            leading: _box(70, Colors.blue),
+            body: _box(30, Colors.yellow),
+            flap: SBBHeaderBoxFlapPreferredSize(
+              leading: _box(30, Colors.green),
+              label: _box(20, Colors.yellow),
+              trailing: _box(10, Colors.red),
+              textScaler: TextScaler.noScaling,
+            ),
+          ),
+        ),
       ],
+    );
+  }
+
+  /// Enforces the size of [w].
+  Widget _preferred(PreferredSizeWidget w) => SizedBox.fromSize(size: w.preferredSize, child: w);
+
+  PreferredSizeWidget _box(double height, Color color) {
+    return PreferredSize(
+      preferredSize: Size.fromHeight(height),
+      child: Container(
+        constraints: BoxConstraints(minWidth: 50),
+        height: height,
+        color: color,
+      ),
     );
   }
 }
